@@ -1,0 +1,17 @@
+services:
+  bun-server-template:
+    container_name: bun-server-template
+    image: postgres:18
+    restart: unless-stopped
+    shm_size: 128mb
+    ports:
+      - "${POSTGRES_PORT}:5432"
+    volumes:
+      - bun-server-template-data:/var/lib/postgresql/
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+
+volumes:
+  bun-server-template-data:
